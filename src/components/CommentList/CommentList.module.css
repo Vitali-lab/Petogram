@@ -1,0 +1,52 @@
+.comment {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.commentAuthor {
+  font-weight: 600;
+  margin-right: 6px;
+  color: var(--text-main);
+}
+
+.commentInput {
+  display: flex;
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.commentInput input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  background: transparent;
+  color: var(--text-main);
+}
+
+.commentInput button {
+  background: var(--btn-bg);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.commentInput button:hover {
+  background: var(--btn-bg-hover);
+}
+
+.mentionLink {
+  color: #4cafef;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mentionLink:hover {
+  text-decoration: underline;
+}
