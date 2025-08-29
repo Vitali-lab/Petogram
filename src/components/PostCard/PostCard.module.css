@@ -1,105 +1,741 @@
-:root {
-  --bg-card: #ffffff;
-  --text-main: #333;
-  --text-secondary: #555;
-  --border-color: #f0f0f0;
-  --btn-bg: #4cafef;
-  --btn-bg-hover: #3c9fde;
-}
-
-@media (prefers-color-scheme: white) {
-  :root {
-    --bg-card: #1e1e1e;
-    --text-main: #f2f2f2;
-    --text-secondary: #cfcfcf;
-    --border-color: #2a2a2a;
-    --btn-bg: #4cafef; /* можно добавить лёгкий неон для кнопок */
-    --btn-bg-hover: #62c4ff;
-  }
-}
+/* uses global CSS variables from index.css */
 
 .postCard {
-  background: var(--bg-card);
-  border-radius: 12px;
-  width: 600px;
-  margin: 0 auto;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  padding: 16px;
-  margin-bottom: 20px;
-  font-family: system-ui, sans-serif;
-  color: var(--text-main);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease,
-    color 0.3s ease;
+  background: var(--white);
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  border-bottom: 1px solid var(--gray-200);
+  overflow: hidden;
+  margin-bottom: 0;
+  transition: all var(--transition-normal);
+  width: 100%;
+  max-width: var(--post-max-width);
 }
 
 .postCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  background: var(--gray-50);
 }
 
+/* Заголовок поста */
 .postHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--gray-100);
 }
 
-.postAvatar {
+.authorAvatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--border-color);
+  border: 2px solid var(--primary-color);
+  flex-shrink: 0;
 }
 
-.postUser {
-  font-weight: 600;
-}
-
-.postCaption {
-  margin: 12px 0;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--text-secondary);
-}
-
-.postImage {
-  max-width: 500px;
-  border-radius: 8px;
-  margin-top: 8px;
-}
-
-.comments {
-  margin-top: 14px;
-  border-top: 1px solid var(--border-color);
-  padding-top: 10px;
-}
-.commentInput {
-  display: flex;
-  margin-top: 10px;
-  gap: 8px;
-}
-
-.commentInput input {
+.authorInfo {
   flex: 1;
-  padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border-color);
-  font-size: 14px;
-  background: transparent;
-  color: var(--text-main);
+  display: flex;
+  gap: 10px;
+  min-width: 0;
 }
 
-.commentInput button {
-  background: var(--btn-bg);
+.authorName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-900);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 2px;
+  transition: color var(--transition-normal);
+}
+
+.authorName:hover {
+  color: var(--primary-color);
+}
+
+.authorLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-normal);
+}
+
+.authorLink:hover {
+  transform: translateY(-1px);
+}
+
+.postDate {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+.postLocation {
+  font-size: 12px;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+/* Изображение поста */
+.postImage {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  background: var(--gray-100);
+}
+
+.postImageContainer {
+  position: relative;
+  width: 100%;
+  background: var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Контент поста */
+.postContent {
+  padding: 16px;
+}
+
+.postDescription {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--gray-900);
+  margin-bottom: 12px;
+  word-wrap: break-word;
+}
+
+.postTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.postTag {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Действия с постом */
+.postActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.actionButton {
+  background: none;
   border: none;
   padding: 8px 12px;
-  border-radius: 6px;
-  color: #fff;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  color: var(--gray-600);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.commentInput button:hover {
-  background: var(--btn-bg-hover);
+.actionButton:hover {
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.actionButton:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.actionButton.liked {
+  color: var(--danger);
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.actionButton.liked:hover {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+.actionIcon {
+  font-size: 18px;
+}
+
+.actionText {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+
+/* Секция комментариев */
+.commentsSection {
+  border-top: 1px solid var(--gray-100);
+}
+
+.commentsHeader {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.commentsTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 4px;
+}
+
+.commentsCount {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+/* Форма комментария */
+.commentForm {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.commentInput {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  resize: none;
+  min-height: 36px;
+  max-height: 100px;
+  font-family: inherit;
+  transition: all var(--transition-normal);
+}
+
+.commentInput:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.commentButton {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+}
+
+.commentButton:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.commentButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Список комментариев */
+.commentsList {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.comment {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background var(--transition-normal);
+}
+
+.comment:hover {
+  background: var(--gray-50);
+}
+
+.comment:last-child {
+  border-bottom: none;
+}
+
+.commentAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--gray-200);
+  flex-shrink: 0;
+}
+
+.commentContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.commentHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.commentAuthor {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-900);
+  text-decoration: none;
+  transition: color var(--transition-normal);
+}
+
+.commentAuthor:hover {
+  color: var(--primary-color);
+}
+
+.commentDate {
+  font-size: 11px;
+  color: var(--gray-500);
+}
+
+.commentText {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--gray-700);
+  word-wrap: break-word;
+  margin-bottom: 8px;
+}
+
+/* Действия комментария */
+.commentActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.replyButton,
+.showRepliesButton {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.replyButton:hover,
+.showRepliesButton:hover {
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.replyButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Форма ответа */
+.replyForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+}
+
+.replyInput {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  resize: none;
+  min-height: 32px;
+  font-family: inherit;
+  transition: all var(--transition-normal);
+}
+
+.replyInput:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.replySubmitButton {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+}
+
+.replySubmitButton:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.replySubmitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Список ответов */
+.repliesList {
+  margin-top: 8px;
+  padding-left: 16px;
+  border-left: 2px solid var(--gray-200);
+}
+
+.reply {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.reply:last-child {
+  border-bottom: none;
+}
+
+.replyAvatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--gray-200);
+  flex-shrink: 0;
+}
+
+.replyContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.replyHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.replyAuthor {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-900);
+  text-decoration: none;
+  transition: color var(--transition-normal);
+}
+
+.replyAuthor:hover {
+  color: var(--primary-color);
+}
+
+.replyDate {
+  font-size: 10px;
+  color: var(--gray-500);
+}
+
+.replyText {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--gray-700);
+  word-wrap: break-word;
+}
+
+/* Состояние без комментариев */
+.noComments {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--gray-500);
+  font-size: 14px;
+}
+
+/* Загрузка */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: var(--gray-500);
+}
+
+/* Ошибка */
+.error {
+  padding: 20px;
+  text-align: center;
+  color: var(--danger);
+  background: #fdf2f2;
+  border-radius: var(--radius-lg);
+  margin: 16px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .postCard {
+    margin-bottom: 16px;
+    border-radius: var(--radius-lg);
+    max-width: 100vw;
+  }
+  
+  .postHeader {
+    padding: 12px;
+  }
+  
+  .authorAvatar {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .postImage {
+    max-height: 60vh;
+  }
+  
+  .postImageContainer {
+    height: auto;
+  }
+  
+  .postContent {
+    padding: 12px;
+  }
+  
+  .postActions {
+    padding: 8px 12px;
+  }
+  
+  .actionButtons {
+    gap: 16px;
+  }
+  
+  .actionButton {
+    width: 36px;
+    height: 36px;
+    gap: 10px;
+    padding: 8px 10px;
+  }
+  
+  .actionIcon {
+    font-size: 18px;
+  }
+  
+
+  
+  .commentsHeader {
+    padding: 8px 12px;
+  }
+  
+  .commentForm {
+    padding: 12px;
+    gap: 8px;
+  }
+  
+  .comment {
+    padding: 8px 12px;
+  }
+  
+  .commentAvatar {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .postCard {
+    margin-bottom: 12px;
+    border-radius: var(--radius-md);
+    max-width: 100vw;
+  }
+  
+  .postHeader {
+    padding: 10px;
+  }
+  
+  .authorAvatar {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .authorName {
+    font-size: 13px;
+  }
+  
+  .postDate {
+    font-size: 11px;
+  }
+  
+  .postImage {
+    max-height: 50vh;
+  }
+  
+  .postImageContainer {
+    height: auto;
+  }
+  
+  .postContent {
+    padding: 10px;
+  }
+  
+  .postDescription {
+    font-size: 13px;
+  }
+  
+  .postActions {
+    padding: 6px 10px;
+  }
+  
+  .actionButtons {
+    gap: 12px;
+  }
+  
+  .actionButton {
+    width: 32px;
+    height: 32px;
+    gap: 12px;
+    padding: 6px 8px;
+  }
+  
+  .actionIcon {
+    font-size: 16px;
+  }
+  
+
+  
+  .commentsHeader {
+    padding: 6px 10px;
+  }
+  
+  .commentForm {
+    padding: 10px;
+  }
+  
+  .commentInput {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  
+  .commentButton {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .comment {
+    padding: 6px 10px;
+  }
+  
+  .commentAvatar {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .commentAuthor {
+    font-size: 12px;
+  }
+  
+  .commentDate {
+    font-size: 10px;
+  }
+  
+  .commentText {
+    font-size: 12px;
+  }
+  
+  .commentActions {
+    gap: 8px;
+  }
+  
+  .replyButton,
+  .showRepliesButton {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  
+  .replyForm {
+    padding: 6px;
+    gap: 6px;
+  }
+  
+  .replyInput {
+    font-size: 12px;
+    padding: 4px 8px;
+    min-height: 28px;
+  }
+  
+  .replySubmitButton {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  
+  .repliesList {
+    padding-left: 12px;
+  }
+  
+  .reply {
+    padding: 6px 0;
+    gap: 6px;
+  }
+  
+  .replyAvatar {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .replyAuthor {
+    font-size: 11px;
+  }
+  
+  .replyDate {
+    font-size: 9px;
+  }
+  
+  .replyText {
+    font-size: 11px;
+  }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.postCard {
+  animation: fadeIn 0.3s ease-out;
 }

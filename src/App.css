@@ -1,7 +1,66 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  background-color: rgb(245, 225, 200);
-  text-align: center;
+/* Дополнительные стили для приложения */
+
+/* Убираем старые стили */
+.pageHeader,
+.headerActions,
+.unreadBadge {
+  display: none;
+}
+
+/* Исправляем проблемы с изображениями */
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Предотвращаем горизонтальный скролл */
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Улучшаем отображение на мобильных */
+@media (max-width: 768px) {
+  .pageContainer {
+    padding: 12px 8px;
+  }
+  
+  .card {
+    margin-bottom: 12px;
+  }
+}
+
+/* Фиксируем проблемы с z-index */
+.header {
+  z-index: 1000;
+}
+
+.footer {
+  z-index: 1000;
+}
+
+/* Улучшаем доступность */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Анимации для плавности */
+* {
+  transition: all 0.2s ease;
+}
+
+/* Убираем ненужные стили */
+.btnGhost,
+.btnSecondary {
+  display: none;
 }

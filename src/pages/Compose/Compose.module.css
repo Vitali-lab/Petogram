@@ -1,0 +1,485 @@
+.composePage {
+  min-height: 100vh;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+.composeContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 935px;
+  margin: 0 auto;
+  width: 100%;
+  background: var(--white);
+}
+
+/* Заголовок */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-200);
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--gray-600);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+}
+
+.backButton:hover {
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.shareButton {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.shareButton:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.shareButton:disabled {
+  background: var(--gray-300);
+  cursor: not-allowed;
+}
+
+/* Сообщение об ошибке */
+.errorMessage {
+  background: var(--danger);
+  color: var(--white);
+  padding: 12px 20px;
+  margin: 0 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Основной контент */
+.content {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+}
+
+/* Левая панель - изображение */
+.imageSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--gray-200);
+  background: var(--gray-50);
+}
+
+.uploadArea {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  border: 2px dashed var(--gray-300);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-normal);
+  background: var(--white);
+}
+
+.uploadArea.dragOver {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+  transform: scale(1.02);
+}
+
+.uploadContent {
+  text-align: center;
+  color: var(--gray-600);
+}
+
+.uploadIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.uploadContent p {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: var(--gray-700);
+}
+
+.dragText {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+}
+
+.selectButton {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.selectButton:hover {
+  background: var(--primary-dark);
+}
+
+/* Контейнер изображения */
+.imageContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.cropArea {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.cropSquare {
+  aspect-ratio: 1;
+  max-width: 400px;
+  max-height: 400px;
+}
+
+.cropPortrait {
+  aspect-ratio: 4/5;
+  max-width: 320px;
+  max-height: 400px;
+}
+
+.cropLandscape {
+  aspect-ratio: 16/9;
+  max-width: 400px;
+  max-height: 225px;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Контролы обрезки */
+.cropControls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.cropButton {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.cropButton:hover {
+  background: var(--gray-50);
+  border-color: var(--gray-400);
+}
+
+.cropButton.active {
+  background: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
+}
+
+/* Правая панель - настройки */
+.settingsSection {
+  width: 350px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* Информация о пользователе */
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 20px;
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+/* Секция описания */
+.descriptionSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.descriptionInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--gray-900);
+  background: transparent;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+.descriptionInput::placeholder {
+  color: var(--gray-500);
+}
+
+.charCount {
+  text-align: right;
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 8px;
+}
+
+/* Секция геолокации */
+.locationSection {
+  margin-bottom: 20px;
+}
+
+.locationToggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.toggleSwitch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.toggleSwitch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--gray-300);
+  transition: var(--transition-normal);
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--white);
+  transition: var(--transition-normal);
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.locationToggle span {
+  font-size: 14px;
+  color: var(--gray-700);
+}
+
+.locationInfo {
+  background: var(--gray-50);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--gray-600);
+}
+
+.locationInfo span {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Дополнительные настройки */
+.additionalSettings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settingButton {
+  background: none;
+  border: none;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.settingButton:hover {
+  background: var(--gray-50);
+}
+
+.settingButton span:first-child {
+  font-size: 16px;
+}
+
+.settingButton span:last-child {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+  }
+  
+  .imageSection {
+    border-right: none;
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 300px;
+  }
+  
+  .settingsSection {
+    width: 100%;
+    padding: 16px;
+  }
+  
+  .cropArea {
+    margin-bottom: 16px;
+  }
+  
+  .cropControls {
+    gap: 6px;
+  }
+  
+  .cropButton {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .header {
+    padding: 12px 16px;
+  }
+  
+  .header h1 {
+    font-size: 15px;
+  }
+  
+  .shareButton {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imageContainer {
+    padding: 12px;
+  }
+  
+  .cropArea {
+    margin-bottom: 12px;
+  }
+  
+  .cropControls {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  
+  .cropButton {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  
+  .settingsSection {
+    padding: 12px;
+  }
+  
+  .userInfo {
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .descriptionInput {
+    min-height: 100px;
+  }
+}
+

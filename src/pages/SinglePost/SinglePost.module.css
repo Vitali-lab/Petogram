@@ -1,0 +1,13 @@
+.singlePost {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 12px;
+  text-decoration: none;
+  color: #10b981;
+}
+.backLink:hover { text-decoration: underline; }
+
