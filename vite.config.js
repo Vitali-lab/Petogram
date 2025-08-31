@@ -8,22 +8,40 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: [],
+      includeAssets: ["favicon.ico"],
       manifest: {
-        name: "Petogram",
-        short_name: "Petogram",
+        name: "PetClub - Социальная платформа для владельцев домашних животных",
+        short_name: "PetClub", 
+        description: "Объединяйтесь с другими владельцами питомцев, ведите дневник здоровья, планируйте прогулки и общайтесь на форуме",
         start_url: "/",
         display: "standalone",
-        background_color: "#111827",
-        theme_color: "#10d981",
-        icons: [],
+        background_color: "#ffffff",
+        theme_color: "#667eea",
+        icons: [
+          {
+            src: "/petclub-logo.svg",
+            sizes: "any",
+            type: "image/svg+xml"
+          },
+          {
+            src: "/petclub-icon-192.svg",
+            sizes: "192x192",
+            type: "image/svg+xml"
+          },
+          {
+            src: "/petclub-icon-512.svg",
+            sizes: "512x512",
+            type: "image/svg+xml"
+          }
+        ]
       },
       workbox: {
-        globPatterns: ["**/*{js,css,html,ico,png,svg}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
       },
       srcDir: "src",
       filename: "sw.js",
       strategies: "injectManifest",
     }),
   ],
+  base: "/",
 });

@@ -8,14 +8,12 @@ import { Compose } from './pages/Compose/Compose';
 import { Map } from './pages/Map/MapYandex';
 import { UserProfile } from './pages/UserProfile/UserProfile';
 import { SinglePost } from './pages/SinglePost/SinglePost';
-import { Reminders } from './pages/Reminders/Reminders';
+import Reminders from './pages/Reminders/Reminders';
 import { Login } from './pages/Auth/Login';
 import { Register } from './pages/Auth/Register';
 import { ForgotPassword } from './pages/Auth/ForgotPassword';
 import { TwoFactorSetup } from './pages/Auth/TwoFactorSetup';
-import { Following } from './pages/Following/Following';
-import { InstallPWA } from './components/InstallPWA/InstallPWA';
-import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
+import Notifications from './pages/Notifications/Notifications';
 import './App.css';
 
 const Navigation = ({ currentUser }) => {
@@ -39,7 +37,6 @@ const Navigation = ({ currentUser }) => {
           </Link>
           
           <div className="headerActions">
-            <ThemeToggle />
             {currentUser ? (
               <>
                 <Link to="/compose" className="headerButton">
@@ -78,10 +75,18 @@ const Navigation = ({ currentUser }) => {
           </Link>
           
           <Link 
+            to="/notifications" 
+            className={`navLink ${location.pathname === '/notifications' ? 'active' : ''}`}
+          >
+            <span className="navIcon">🔔</span>
+            <span>Уведомления</span>
+          </Link>
+          
+          <Link 
             to="/reminders" 
             className={`navLink ${location.pathname === '/reminders' ? 'active' : ''}`}
           >
-            <span className="navIcon">🔔</span>
+            <span className="navIcon">⏰</span>
             <span>Напоминания</span>
           </Link>
           
@@ -186,11 +191,13 @@ function App() {
               } 
             />
             
+
+            
             <Route 
-              path="/following" 
+              path="/notifications" 
               element={
                 <ProtectedRoute currentUser={currentUser}>
-                  <Following currentUser={currentUser} />
+                  <Notifications currentUser={currentUser} />
                 </ProtectedRoute>
               } 
             />
@@ -215,7 +222,7 @@ function App() {
           </Routes>
         </main>
         
-        <InstallPWA />
+
       </div>
     </Router>
   );

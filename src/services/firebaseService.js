@@ -387,10 +387,12 @@ export const commentsService = {
       const commentDoc = await getDoc(doc(db, 'comments', commentId));
       if (commentDoc.exists()) {
         const commentData = commentDoc.data();
-        // Отправляем уведомление автору комментария, а не автору ответа
-        sendCommentNotification(commentData.authorId, 'reply', commentId).catch(error => {
-          console.error('Ошибка при отправке уведомления:', error);
-        });
+        // Отправляем уведомление автору комментария, но только если это не он сам отвечает
+        if (commentData.authorId !== replyData.authorId) {
+          sendCommentNotification(commentData.authorId, 'reply', commentId).catch(error => {
+            console.error('Ошибка при отправке уведомления:', error);
+          });
+        }
       }
       
       return docRef.id;
@@ -443,29 +445,57 @@ export const commentsService = {
 // Функция для отправки уведомлений о комментариях
 async function sendCommentNotification(recipientId, type, commentId) {
   try {
-    // Получаем информацию о комментарии
-    const commentDoc = await getDoc(doc(db, 'comments', commentId));
-    if (!commentDoc.exists()) return;
-
-    const commentData = commentDoc.data();
+    let commentData, authorId, authorName, postId, message;
     
-    // Получаем информацию о посте
-    const postDoc = await getDoc(doc(db, 'posts', commentData.postId));
-    if (!postDoc.exists()) return;
+    if (type === 'reply') {
+      // Для ответов получаем данные из коллекции commentReplies
+      const replyQuery = query(
+        collection(db, 'commentReplies'),
+        where('commentId', '==', commentId)
+      );
+      const replySnapshot = await getDocs(replyQuery);
+      
+      if (replySnapshot.empty) return;
+      
+      // Берем последний ответ (самый новый)
+      const replies = replySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      const latestReply = replies.sort((a, b) => {
+        const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt);
+        const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt);
+        return dateB - dateA;
+      })[0];
+      
+      authorId = latestReply.authorId;
+      authorName = latestReply.authorName;
+      
+      // Получаем оригинальный комментарий для получения postId
+      const originalCommentDoc = await getDoc(doc(db, 'comments', commentId));
+      if (!originalCommentDoc.exists()) return;
+      postId = originalCommentDoc.data().postId;
+      
+      message = `${authorName} ответил на ваш комментарий`;
+    } else {
+      // Для комментариев получаем данные из коллекции comments
+      const commentDoc = await getDoc(doc(db, 'comments', commentId));
+      if (!commentDoc.exists()) return;
 
-    const postData = postDoc.data();
+      commentData = commentDoc.data();
+      authorId = commentData.authorId;
+      authorName = commentData.authorName;
+      postId = commentData.postId;
+      
+      message = `${authorName} прокомментировал ваш пост`;
+    }
 
     // Создаем уведомление
     await addDoc(collection(db, 'notifications'), {
       recipientId: recipientId,
       type: type, // 'comment' или 'reply'
-      postId: commentData.postId,
+      postId: postId,
       commentId: commentId,
-      authorId: commentData.authorId,
-      authorName: commentData.authorName,
-      message: type === 'reply' 
-        ? `${commentData.authorName} ответил на ваш комментарий`
-        : `${commentData.authorName} прокомментировал ваш пост`,
+      authorId: authorId,
+      authorName: authorName,
+      message: message,
       createdAt: serverTimestamp(),
       read: false
     });
@@ -477,18 +507,33 @@ async function sendCommentNotification(recipientId, type, commentId) {
         await registration.showNotification(
           type === 'reply' ? 'Новый ответ на комментарий' : 'Новый комментарий',
           {
-            body: type === 'reply' 
-              ? `${commentData.authorName} ответил на ваш комментарий`
-              : `${commentData.authorName} прокомментировал ваш пост`,
-            icon: '/icon-192x192.png',
-            badge: '/icon-72x72.png',
+            body: message,
+            icon: '/petclub-logo.svg',
+            badge: '/petclub-logo.svg',
             tag: `comment-${commentId}`,
+            requireInteraction: true,
+            silent: false,
+            vibrate: [200, 100, 200],
             data: {
-              url: `/post/${commentData.postId}`,
-              type: type
-            }
+              url: `/post/${postId}`,
+              type: type,
+              postId: postId,
+              commentId: commentId
+            },
+            actions: [
+              {
+                action: 'open',
+                title: 'Открыть',
+                icon: '/petclub-logo.svg'
+              },
+              {
+                action: 'close',
+                title: 'Закрыть'
+              }
+            ]
           }
         );
+        console.log('Push-уведомление отправлено:', message);
       } catch (error) {
         console.error('Ошибка при отправке push-уведомления:', error);
       }
@@ -629,6 +674,8 @@ export const remindersService = {
 
   async getUserReminders(userId) {
     try {
+      console.log('Загружаем напоминания для пользователя:', userId);
+      
       const q = query(
         collection(db, 'reminders'),
         where('userId', '==', userId),
@@ -636,13 +683,48 @@ export const remindersService = {
       );
       const querySnapshot = await getDocs(q);
       
-      return querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
+      console.log('Найдено документов напоминаний:', querySnapshot.docs.length);
+      
+      const reminders = querySnapshot.docs.map(doc => {
+        const data = doc.data();
+        console.log('Документ напоминания:', { id: doc.id, ...data });
+        return {
+          id: doc.id,
+          ...data
+        };
+      });
+      
+      console.log('Все напоминания пользователя:', reminders);
+      return reminders;
     } catch (error) {
       console.error('Ошибка при получении напоминаний:', error);
-      throw error;
+      
+      // Попробуем запрос без orderBy в случае отсутствия индекса
+      try {
+        console.log('Пробуем запрос без orderBy...');
+        const simpleQuery = query(
+          collection(db, 'reminders'),
+          where('userId', '==', userId)
+        );
+        const querySnapshot = await getDocs(simpleQuery);
+        
+        console.log('Простой запрос: найдено документов:', querySnapshot.docs.length);
+        
+        const reminders = querySnapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        }));
+        
+        // Сортируем на клиенте
+        return reminders.sort((a, b) => {
+          const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
+          const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
+          return dateB - dateA;
+        });
+      } catch (fallbackError) {
+        console.error('Ошибка и в простом запросе:', fallbackError);
+        throw error;
+      }
     }
   },
 
@@ -688,12 +770,14 @@ export const remindersService = {
         const timeUntilNotification = reminderDate.getTime() - now.getTime();
         
         setTimeout(() => {
-          new Notification('🐾 Petogram - Напоминание', {
+          new Notification('🐾 PetClub - Напоминание', {
             body: `${reminder.title}\n${reminder.description || ''}\n${reminder.petName ? `Питомец: ${reminder.petName}` : ''}`,
-            icon: '/favicon.ico',
+            icon: '/petclub-logo.svg',
             tag: reminder.id,
             requireInteraction: true,
-            badge: '/favicon.ico'
+            badge: '/petclub-logo.svg',
+            silent: false,
+            vibrate: [200, 100, 200]
           });
         }, timeUntilNotification);
         

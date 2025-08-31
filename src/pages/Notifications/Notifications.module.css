@@ -1,0 +1,260 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--background-color);
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 24px;
+}
+
+.markAllButton {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.markAllButton:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.error {
+  color: var(--error-color);
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background: var(--card-background);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.filterButton {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.filterButton:hover {
+  background: var(--border-color);
+}
+
+.filterButton.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.notificationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.empty p {
+  font-size: 18px;
+  margin: 0;
+}
+
+.notificationCard {
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.notificationCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.notificationCard.unread {
+  border-left: 4px solid var(--primary-color);
+  background: var(--unread-background, var(--card-background));
+}
+
+.notificationHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.notificationIcon {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--icon-background, rgba(102, 126, 234, 0.1));
+  border-radius: 50%;
+}
+
+.notificationContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.notificationMessage {
+  color: var(--text-color);
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+}
+
+.notificationMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notificationTime {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.unreadIndicator {
+  color: var(--primary-color);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.viewPostButton {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.viewPostButton:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  text-decoration: none;
+  color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+  
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .header h1 {
+    text-align: center;
+  }
+  
+  .markAllButton {
+    align-self: center;
+  }
+  
+  .filters {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .filterButton {
+    text-align: center;
+  }
+  
+  .notificationHeader {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .notificationIcon {
+    align-self: flex-start;
+  }
+  
+  .viewPostButton {
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+}
+
+/* CSS Variables для тем */
+:root {
+  --background-color: #ffffff;
+  --card-background: #ffffff;
+  --text-color: #333333;
+  --text-secondary: #666666;
+  --border-color: #e1e8ed;
+  --primary-color: #667eea;
+  --primary-hover: #5a6fd8;
+  --error-color: #f85149;
+  --icon-background: rgba(102, 126, 234, 0.1);
+  --unread-background: rgba(102, 126, 234, 0.05);
+}
+
+[data-theme="dark"] {
+  --background-color: #1a1a1a;
+  --card-background: #2d2d2d;
+  --text-color: #ffffff;
+  --text-secondary: #b0b0b0;
+  --border-color: #404040;
+  --primary-color: #667eea;
+  --primary-hover: #5a6fd8;
+  --error-color: #f85149;
+  --icon-background: rgba(102, 126, 234, 0.2);
+  --unread-background: rgba(102, 126, 234, 0.1);
+}

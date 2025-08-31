@@ -9,8 +9,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "npm run build && gh-pages -d dist"
-}
+    "deploy": "npm run build && npx firebase deploy",
+    "deploy:github": "npm run build && gh-pages -d dist"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",

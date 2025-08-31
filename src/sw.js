@@ -54,7 +54,7 @@ self.addEventListener('push', function(event) {
   console.log('Push event received:', event)
   
   let notificationData = {
-    title: 'Petogram',
+    title: '🐾 Petogram',
     body: 'У вас есть новое уведомление',
     icon: '/vite.svg',
     badge: '/vite.svg',
@@ -67,6 +67,7 @@ self.addEventListener('push', function(event) {
   if (event.data) {
     try {
       const data = event.data.json()
+      console.log('Push data received:', data)
       notificationData = {
         ...notificationData,
         ...data
@@ -76,6 +77,8 @@ self.addEventListener('push', function(event) {
     }
   }
 
+  console.log('Showing notification:', notificationData)
+
   event.waitUntil(
     self.registration.showNotification(notificationData.title, {
       body: notificationData.body,
@@ -84,6 +87,10 @@ self.addEventListener('push', function(event) {
       tag: notificationData.tag,
       data: notificationData.data,
       requireInteraction: true,
+      silent: false,
+      vibrate: [200, 100, 200],
+      timestamp: Date.now(),
+      renotify: true,
       actions: [
         {
           action: 'open',
@@ -95,6 +102,10 @@ self.addEventListener('push', function(event) {
           title: 'Закрыть'
         }
       ]
+    }).then(() => {
+      console.log('Notification shown successfully')
+    }).catch((error) => {
+      console.error('Error showing notification:', error)
     })
   )
 })
@@ -105,26 +116,48 @@ self.addEventListener('notificationclick', function(event) {
   
   event.notification.close()
 
+  // Handle specific actions
   if (event.action === 'close') {
+    return
+  }
+  
+  if (event.action === 'complete' && event.notification.data?.type === 'reminder') {
+    // Handle reminder completion
+    console.log('Marking reminder as complete:', event.notification.data.reminderId)
+    // In a real app, you would update the reminder status
+    return
+  }
+  
+  if (event.action === 'snooze' && event.notification.data?.type === 'reminder') {
+    // Handle reminder snooze (reschedule for 10 minutes later)
+    console.log('Snoozing reminder:', event.notification.data.reminderId)
+    // In a real app, you would reschedule the reminder
     return
   }
 
   // Open the app when notification is clicked
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(clientList) {
+      const targetUrl = event.notification.data?.url || '/'
+      
       // Check if there is already a window/tab open with the target URL
       for (let i = 0; i < clientList.length; i++) {
         const client = clientList[i]
         if (client.url.includes(self.location.origin) && 'focus' in client) {
-          // If so, just focus it
+          // If so, just focus it and navigate to the target URL if needed
+          if (targetUrl !== '/') {
+            client.postMessage({
+              type: 'NAVIGATE',
+              url: targetUrl
+            })
+          }
           return client.focus()
         }
       }
       
       // If not, open a new window/tab
       if (clients.openWindow) {
-        const url = event.notification.data?.url || '/'
-        return clients.openWindow(url)
+        return clients.openWindow(targetUrl)
       }
     })
   )
@@ -168,10 +201,46 @@ async function checkReminders() {
   try {
     console.log('Checking reminders in background...')
     
-    // In a real app, you would:
-    // 1. Get reminders from IndexedDB
-    // 2. Check if any are due
-    // 3. Show notifications for due reminders
+    // Get current time
+    const now = new Date()
+    const currentTime = now.getHours() * 60 + now.getMinutes()
+    const todayDateString = now.toISOString().split('T')[0]
+    
+    // Check if we have any reminders scheduled for now
+    // This is a simplified version - in a real app you'd check IndexedDB or make API call
+    const dueReminders = []
+    
+    // Show notifications for due reminders
+    for (const reminder of dueReminders) {
+      await self.registration.showNotification('🐾 Petogram - Напоминание', {
+        body: `${reminder.title}\n${reminder.description || ''}\n${reminder.petName ? `Питомец: ${reminder.petName}` : ''}`,
+        icon: '/vite.svg',
+        badge: '/vite.svg',
+        tag: `reminder-${reminder.id}`,
+        requireInteraction: true,
+        silent: false,
+        vibrate: [200, 100, 200, 100, 200],
+        data: {
+          url: '/reminders',
+          type: 'reminder',
+          reminderId: reminder.id
+        },
+        actions: [
+          {
+            action: 'complete',
+            title: 'Выполнено',
+            icon: '/vite.svg'
+          },
+          {
+            action: 'snooze',
+            title: 'Отложить',
+            icon: '/vite.svg'
+          }
+        ]
+      })
+    }
+    
+    console.log(`Checked reminders, found ${dueReminders.length} due reminders`)
   } catch (error) {
     console.error('Error checking reminders:', error)
   }

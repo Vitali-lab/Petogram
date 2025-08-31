@@ -29,10 +29,17 @@ body {
 @media (max-width: 768px) {
   .pageContainer {
     padding: 12px 8px;
+    /* Добавляем отступ снизу для iPhone */
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
   }
   
   .card {
     margin-bottom: 12px;
+  }
+  
+  /* Основной контейнер приложения */
+  .main {
+    padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom));
   }
 }
 
@@ -43,6 +50,8 @@ body {
 
 .footer {
   z-index: 1000;
+  /* Добавляем поддержку safe area для iPhone */
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Улучшаем доступность */
